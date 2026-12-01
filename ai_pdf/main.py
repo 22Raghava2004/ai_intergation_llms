@@ -23,6 +23,13 @@ while True:
         break
 
     din_reviews=retriever.invoke(question)
+    # this check the chunk for the most relevant data
+    # and return the data in the form of doc with page content
     reviews='\n\n'.join([ doc.page_content for doc in din_reviews])
+    # the returned document is list of documents and tbhe contentof the document
+    # is extracted and the content in the document is joined and taken in text form in a array
     result=chain.invoke({'reviews':reviews,'question':question})
+    # the result variable uses tehe retrived document content of strin and the 
+    #question invokes and send as prompt to the ollama model or which ever model is used 
+    # the result is pronted
     print(result)

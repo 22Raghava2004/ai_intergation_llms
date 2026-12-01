@@ -25,7 +25,7 @@ text_splitter=RecursiveCharacterTextSplitter(# is is a method to used to chunk t
 #document=text_splitter.split_documents(doc)
 
 vector_store=Chroma(
-    collection_name='resto_bar',# location collecton name
+    collection_name='resto_bar',# location collecton name,useful when multiple pdf arestored
     persist_directory=db_location,# location
     embedding_function=embedding # embedding wiht olama
 )
@@ -33,13 +33,15 @@ vector_store=Chroma(
 
 
 add_documents=not os.path.exists(db_location)
-if add_documents:
-
+if add_documents: #if donstnt exist create a document and add it to the vector database
+ # it a falsy true value if dosnt exist it become true
     batch=[]
     batch_size=50 # ths both create a empty batch
 
     for pages in loader.lazy_load(): # load pdf step by step # it opens a page one at a time
         if not pages.page_content.strip():
+             # same falsy true if the strip is empty it return false so the if will make tit as true 
+             #as it check the if conditon
             continue # skipps if empty page
 
         batch.append(pages) # collects pages until 50 
@@ -53,6 +55,9 @@ if add_documents:
             print('50 done')
 
 
-retriever =vector_store.as_retriever(
+retriever =vector_store.as_retriever( 
+    # create a retriver to the croma db used to retrive data later when 
+    #retrive .invoke(question)is called
     search_kwargs={'k':5}
+    # searches 5 most relevant chunks fro vectoredatabase for the data
 )
