@@ -11,7 +11,7 @@ db_location='ai_pdf./chrome_langchain_db'
 
 embedding=OllamaEmbeddings(model='mxbai-embed-large')
 
-pdf_path='harrypotter.pdf'
+pdf_path='ai_pdf/harrypotter.pdf'
 
 loader=PyPDFLoader(pdf_path)
 # doc=loader.load() ---- use this idf a pdf is small in size
